@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* ============================================================
+   BeeLive 2.0 — Design System
+   Premium IoT Environmental Intelligence Platform
+   ============================================================ */
+
+:root {
+  --bl-bg: #09090b;
+  --bl-bg-elevated: #0f0f12;
+  --bl-surface: #141418;
+  --bl-surface-hover: #1a1a20;
+  --bl-surface-active: #1f1f26;
+  --bl-border: rgba(255, 255, 255, 0.06);
+  --bl-border-strong: rgba(255, 255, 255, 0.1);
+  --bl-border-accent: rgba(212, 160, 23, 0.35);
+  --bl-amber: #d4a017;
+  --bl-amber-soft: #e8b84a;
+  --bl-amber-dim: rgba(212, 160, 23, 0.12);
+  --bl-cyan: #38bdf8;
+  --bl-cyan-dim: rgba(56, 189, 248, 0.12);
+  --bl-connected: #34d399;
+  --bl-connecting: #fbbf24;
+  --bl-disconnected: #71717a;
+  --bl-error: #f87171;
+  --bl-simulation: #a78bfa;
+  --bl-warning: #fbbf24;
+  --bl-critical: #f87171;
+  --bl-text: #fafafa;
+  --bl-text-secondary: #a1a1aa;
+  --bl-text-muted: #71717a;
+  --bl-text-dim: #52525b;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bl-bg);
+  color: var(--bl-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212, 160, 23, 0.06), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(56, 189, 248, 0.03), transparent);
+}
+
+::selection {
+  background: rgba(212, 160, 23, 0.3);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(212, 160, 23, 0.4); }
+
+:focus-visible {
+  outline: 2px solid var(--bl-amber);
+  outline-offset: 2px;
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font-family: inherit; }
+
+.bl-panel {
+  background: var(--bl-surface);
+  border: 1px solid var(--bl-border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.bl-panel:hover { border-color: var(--bl-border-strong); }
+
+.bl-panel-elevated {
+  background: var(--bl-bg-elevated);
+  border: 1px solid var(--bl-border);
+  border-radius: 12px;
+}
+
+.bl-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bl-text-muted);
+}
+
+.bl-value {
+  font-weight: 600;
+  color: var(--bl-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.bl-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.bl-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.bl-dot-connected {
+  background: var(--bl-connected);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+}
+.bl-dot-connecting {
+  background: var(--bl-connecting);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+  animation: bl-pulse 1.5s ease-in-out infinite;
+}
+.bl-dot-disconnected { background: var(--bl-disconnected); }
+.bl-dot-error {
+  background: var(--bl-error);
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.5);
+}
+.bl-dot-simulation {
+  background: var(--bl-simulation);
+  box-shadow: 0 0 8px rgba(167, 139, 250, 0.5);
+  animation: bl-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes bl-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.bl-page { animation: bl-enter 0.35s ease-out; }
+@keyframes bl-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bl-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 100%);
+  background-size: 200% 100%;
+  animation: bl-shimmer 1.5s ease-in-out infinite;
+}
+@keyframes bl-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.bl-metric-value { transition: color 0.3s ease; }
+
+.bl-hive-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='46' viewBox='0 0 40 46' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0l20 11.5v23L20 46 0 34.5v-23L20 0z' fill='none' stroke='%23d4a017' stroke-opacity='0.06' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-size: 40px 46px;
+}
+
+.bl-dot-stale {
+  background: #fb923c;
+  box-shadow: 0 0 8px rgba(251, 146, 60, 0.5);
+  animation: bl-pulse 2s ease-in-out infinite;
+}

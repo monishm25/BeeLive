@@ -1,0 +1,73 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+
+# Node.js
+node_modules/
+Frontend/node_modules/
+
+# Build outputs
+dist/
+build/
+
+# PlatformIO
+.pio/
+firmware/.pio/
+
+# Logs and temporary files
+*.log
+*.tmp
+temp/
+tmp/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+
+
+# Local Python environments
+.venv*/
+venv*/
+
+# Local application configuration and database
+backend/instance/
+
+# Local model and cache files
+.cache/
+
+# Python test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Frontend build and test coverage
+coverage/
+.nyc_output/
+
+# Model files and large generated datasets
+*.pt
+*.pth
+*.onnx
+*.h5
+*.pkl
+*.joblib

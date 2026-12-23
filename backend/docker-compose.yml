@@ -1,0 +1,20 @@
+# Optional local MongoDB + Mosquitto for development.
+# Usage: docker compose up -d
+# Not required for unit tests.
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - beelive_mongo:/data/db
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+volumes:
+  beelive_mongo:
